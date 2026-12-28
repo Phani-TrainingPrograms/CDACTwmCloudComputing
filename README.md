@@ -100,3 +100,32 @@ Git is a distributed VCS, popular in the industry, It stores the history as comm
 
 
 
+
+
+
+
+
+
+### Github
+- A cloud based environment used for version control system on a Server. Owned by Microsoft, allows the users to store multiple versions and collaborations over the internet.
+- It allows users to have Project folders both private and public.
+- Has Snapshots of branches that can isolate work from actual Repo. 
+- Can be integrated with CI/CD pipeline along with Security, Codespaces and many more. 
+- Github is a tool for providing cloud based support to Git activities.
+- Git is an open source VCS. 
+- U should create an account in Github for storing the files categorised as Repositories. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
