@@ -1,0 +1,4 @@
+MYSQL_ROOT_PASSWORD = replace_with_local_root_password
+MYSQL_DATABASE = taskmanager
+MYSQL_USER = ur_db_username
+MYSQL_PASSWORD = replace_with_local_app_password
