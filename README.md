@@ -213,6 +213,7 @@ docker run -d --name taskmanager-mysql-lab -e MYSQL_ROOT_PASSWORD=LabRoot_Change
 
 ### architecture. 
 K8s architecture is made of Control Plane and one or more worker nodes. The control plane makes cluster level decisions. Worker nodes run the pods. 
+<img width="802" height="482" alt="image" src="https://github.com/user-attachments/assets/62efda14-e6f2-48f0-8ec1-386ffc46cc7a" />
 
 - Control Plane: Its a group of K8s Components that manage the cluster. It recieves requests, store the cluster states and make scheduled decisions and runs the controllers. 
 
