@@ -118,6 +118,148 @@ Git is a distributed VCS, popular in the industry, It stores the history as comm
 
 
 
+------------------------------------------------------------------------------------
+# Containers and Dockers.
+
+DevOps unites the development(Writing code and training the ML Models) and operations(deploying, scaling and monitoring systems) thru' automation.
+Continuous integration and Infrastructure as Code(IaC) shall be used to perform the operations without much human intervention. 
+Without Devops, teams have issues like "Works in my machine" problem. A Project or an ML model trained in Python 3.11 and Pytorch 2.3 crashes when Python 3.9 is in production. 
+
+Containers solve the environment drift by bundling an app with its exact runtime, Sys libraries, SDKs and other dependencies into a single portable package. Unlike VMs which virtualize the hardware and boot a full OS, containers share the host linux kernel and isolate the processes using 2 kernels:
+Linux namespace: Provides isolated views of Process Ids, NETs, Hostnames etc. 
+Control groups: Restrict the quotas of RAMs, CPU Cores, Disk IO and so on.
+
+### Difference b/w VMs and Containers(DOCKER):
+| Dimension| Virtual Machines(VMs) | Containers(DOCKER) |
+| Isolation Layer | Hardware level via Hypervisor(VMWare) | OS-level via linux Namespaces | 
+| Startup Time | Minutes(Full OS has to bootup) | Milliseconds to seconds(Starts one process) |
+| DISK and RAM | Gigabytes per VM (Fixed RAM allocation) | MBs per container(Share images) |
+
+
+The most popular Containerization tools is DOCKER. 
+
+### What is a Docker?
+- Docker is an open source Containerization platform that simplies App deployment by packaging software and its dependencies into a standardized unit called Containers. Dockers share the host OS kernel, making them more efficient and lightweight without a need to boot up everytime it starts. 
+- Containers ensure that an app runs in the same way in development, testing and production.
+They reduce the compatibility issues and enhances the portability across various platforms. 
+Due to which, Docker has become the most crucial tool in the Modern develops and cloud native development environments. 
+
+### Install Docker in Windows
+1. Install Windows SubSystem for Linux if not available(WSL). U can do it either by adding as optional features in Programs Window or run the following command:
+```
+wsl --install
+wsl --update
+```
+2. Download the Docker Destop for Windows from https://docs.docker.com/desktop/setup/install/windows-install/. 
+3. Run the installer and the set up. Select WSL2 backend when the Installer offers the choice. 
+4. Start the Docker Desktop and accept the required Terms. 
+5. Wait for the docker to start and reports Engine is running. 
+
+
+### Image vs Container
+- An Image is a readonly blueprint of an application. More like a Class
+- A Container is the live instance of the image that makes your app execute. More like Instances of the class. So with 1 image, can have multiple containers created. 
+- Images contain the static template of code, dependencies and settings. it will be readonly. - U can get images from Docker hub, U can upload and download the images. 
+- Every image can have multiple containers, one container comes from 1 image only. 
+- You create images using a Text file called DockerFile. Every app that needs to be containerized shall have one file called DockerFile that contains the instructions on what is required to build the app, dependencies and settings. 
+- With the Run command, Docker selects the image and builds it and executes it. Docker takes the static image and brings it to life as an isolated container. 
+
+### Concepts:
+- Dockerfile: Is a Text file without any file extension that contains the instructions to build the application. This includes what libraries, sdks and external components are required for building the application. It should specify the versions and the chain of dependencies of the application. 
+- Volume: Storage location of UR application. This is the persistant layer of the app. U can retain the volume and delete the container. So that next time, when the container is launched, it shall use the existing volume. However, if the image is deleted, the volume will also be deleted. 
+- Network: Bridge b/w the containers. Every container shall have a port no thru' which the other containers reach it. 
+- Compose: Helps in building and running multiple containers like a chain. 
+- YAML : A sp language based on XML to compose the build. 
+
+### WorkFlow:
+- Write: U create a Dockerfile in your project folder where U list the commands to setup the environment-Pick the proper OS, Load the SDKs, Compilers, Interpretors, Dependency libraries, copying your code and build process. Consider that U R creating a Hand written notes on how to create a food. 
+- Build: The final printed Reciepe that can be shared to all. U run the command Docker build which interally reads the DockerFile and executes step by step into a static image. 
+- Run: The actual food that U prepare from the receipe. Run the command called Docker run using the image that has been created, and once its completed, it shall launch the live container. 
+
+
+```
+docker run -d --name taskmanager-mysql-lab -e MYSQL_ROOT_PASSWORD=LabRoot_ChangeMe123 -e MYSQL_DATABASE=taskmanager -e MYSQL_USER=appuser -e MYSQL_PASSWORD=LabApp_ChangeMe123 -p 3307:3306 -v taskmanager_mysql_data:/var/lib/mysql mysql:8.4
+
+```
+
+
+
+----------------------------------------------------------------------------------------
+# Kubernetes or K8s
+
+- Kubernetes often shortened as K8s is an open source platform for running and managing containerized applications. It helps in keeping the applications running, creates additional copies when asked, connects multiple components and manages updates. This is called as Orchrastrasation. 
+- When containers start, there should be a mechanism to handle the failures. Starting the container is just one part. Real Apps need recovery mechanism when something fails, unstable network, safe updates, security vernerabilities are some of the reasons. When the no of containers grow, managing them will be ineffective. So we need an orchastrazation tool that handles these scenarios. 
+- An user describes the desired state in kubernetes config. The user might request 2 API Pods (Containers). Internally, there is something called Controllers that keep constant comparison with actual state and desired state and take action to reduce the difference. 
+- Kubernetes gives development and operations team a common repeatable way to describe how apps should run and managed. That is why its an important part of the DevOps. 
+
+
+## What is Container Orchestration?
+- Orchestration is coordinating several activities and components so that they work together in the correct order. 
+- A typical business app may contain many containers. They need to start in an orderly manner with appropriate resources. Controllers and schedulers inside the K8s work together to make the declared system operate with little tolerence. 
+- K8s internally uses resources like Deployments, Services, ConfigMaps, Secrets and Storage resources. 
+- Orchestration is more like Orchestra of a musical night. Each player plays different instrument, but conductor shall help to perform together. K8s coordinates application components to work together and ensure that the app runs properly with minimalistic failures. 
+
+## How is it different from Docker?
+- Docker is used to build and run the containers. K8s coordinates containers into clusters. Its coordination of multiple containers to work like a single unit. 
+- Development teams need image building process(Dockers) and a system that manages the running workloads(K8s).  Developer uses Docker to build an image, push it to registry and Configure K8s to run that image. A k8s Node will help to do this work. 
+
+### Features of K8s
+1. Reliability and self healing: K8s notices that the running system does not match the requested state and will take correct action. K8s observes the resources, takes appropriate actions to ensure things are set to the desired state. 
+2. Scalability: Horizontal Scaling and Vertical Scaling are required when more people use the application and one instance might not handle all. When the demand falls, the resources are shrinked. 
+3. Portability and consistency:
+4. Efficient Resource usage: K8s can place pods on nodes based on resource requests, available capacities and scheduling rules. Resources are planned to handle the scenarios and K8s ensures that the desired results are met. 
+5. Faster and safe releases: K8s ensures updates happen to the application without breaking the existing system. 
+
+
+### architecture. 
+K8s architecture is made of Control Plane and one or more worker nodes. The control plane makes cluster level decisions. Worker nodes run the pods. 
+
+- Control Plane: Its a group of K8s Components that manage the cluster. It recieves requests, store the cluster states and make scheduled decisions and runs the controllers. 
+
+- API Server: Communication b/w the Customers/Clients with the k8s happen thru this APIs. Authenication and Authorizations to access the K8s will be done here. It is more like Reception desk. 
+
+-ETCD: Data Storage in the form of key-value data store used by K8s to store the important cluster information. It works like primary database that stores all info about your cluster. Every object that U create - Pods, deployments, services will be saved inside Etcd. Communication happens thru APIs.
+
+- Controllers: 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
