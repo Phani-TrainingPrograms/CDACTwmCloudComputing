@@ -219,7 +219,7 @@ K8s architecture is made of Control Plane and one or more worker nodes. The cont
 
 - API Server: Communication b/w the Customers/Clients with the k8s happen thru this APIs. Authenication and Authorizations to access the K8s will be done here. It is more like Reception desk. 
 
--ETCD: Data Storage in the form of key-value data store used by K8s to store the important cluster information. It works like primary database that stores all info about your cluster. Every object that U create - Pods, deployments, services will be saved inside Etcd. Communication happens thru APIs.
+- ETCD: Data Storage in the form of key-value data store used by K8s to store the important cluster information. It works like primary database that stores all info about your cluster. Every object that U create - Pods, deployments, services will be saved inside Etcd. Communication happens thru APIs.
 
 - Controllers: 
 
