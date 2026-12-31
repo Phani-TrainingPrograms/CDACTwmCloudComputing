@@ -1,0 +1,17 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+nodes:
+  - role: control-plane
+
+    extraPortMappings:
+      - containerPort: 30080
+        hostPort: 8080
+        protocol: TCP
+      - containerPort: 30050
+        hostPort: 5000
+        protocol: TCP
+
+    extraMounts:
+      - hostPath: ./k8s/mysql-data
+        containerPath: /var/local-path-provisioner/mysql
