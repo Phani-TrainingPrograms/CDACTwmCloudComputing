@@ -1,0 +1,109 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f5f9;
+    color: #1f2937;
+}
+
+.container{
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 18px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header{
+    margin-bottom: 24px;
+}
+
+header h1{
+    margin-bottom: 6px;
+}
+
+header p{
+    color: #6b7280;
+}
+
+.panel{
+    background-color: #ffffff;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+label{
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
+}
+
+input, textarea{
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font: inherit;
+}
+
+button{
+    margin-top: 14px;
+    padding: 10px 16px;
+    border : 0;
+    border-radius: 6px;
+    color :white;
+    cursor: pointer;
+}
+
+button.secondary{
+    background-color: #6b7280;
+}
+
+button.danger{
+    background-color: #ef4444;
+}
+
+button:disabled{
+    opacity: 0.6;
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.section-heading, .task-heading{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.task{
+    padding: 14px 0;
+    border-top: 1px solid #e5e7eb;
+}
+
+.task.completed h3{
+    text-decoration: line-through;
+    color: #9ca3af;
+}
+
+.task p{
+    color: #6b7280;
+    white-space: pre-wrap;
+}
+
+#message{
+    min-height: 20px;
+}
+
+.error{
+    color: #ef4444;
+}
+
+.success{
+    color: #10b981;
+}
