@@ -1,5 +1,5 @@
 # Kubernetes Demo
-# Complete DevOps Training Lab Manual
+
 ## Deploying a Three-Tier Python Application with Docker, Kubernetes and Jenkins
 
 **Audience:** Freshers and students new to DevOps  
