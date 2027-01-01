@@ -307,7 +307,7 @@ Our API will run on 2 PODs for better availability and capacity.
 
 ## Cloud Terminology
 | Term | Explanation |
-| -----| ------------|
+|---|---|
 | Region | A geographic area containing cloud infrastructure locations |
 | Availability Zone (AZ) | An isolated location or failure domain within a region; exact provider terminology and design vary |
 | Data centre | A physical facility containing computing, storage, power, and network equipment |
@@ -325,8 +325,9 @@ Our API will run on 2 PODs for better availability and capacity.
 ## Major Cloud Vendors
 ### AWS(Amazon Web Services)
 - Provides the computing, storage, Networking, databases, identity, Monitoring, App integrations, analytics and AI services. Users use AWS Console, web based UI and AWS CLI for interactions and AWS SDK for automation.
+
 | Term | Explanation |
-|---|---|
+|------|-------------|
 | Region | A geographic area containing cloud infrastructure locations |
 | Availability Zone (AZ) | An isolated location or failure domain within a region; exact provider terminology and design vary |
 | Data centre | A physical facility containing computing, storage, power, and network equipment |
