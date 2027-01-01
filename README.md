@@ -131,6 +131,7 @@ Control groups: Restrict the quotas of RAMs, CPU Cores, Disk IO and so on.
 
 ### Difference b/w VMs and Containers(DOCKER):
 | Dimension| Virtual Machines(VMs) | Containers(DOCKER) |
+|----------| ----------------------| -------------------|
 | Isolation Layer | Hardware level via Hypervisor(VMWare) | OS-level via linux Namespaces | 
 | Startup Time | Minutes(Full OS has to bootup) | Milliseconds to seconds(Starts one process) |
 | DISK and RAM | Gigabytes per VM (Fixed RAM allocation) | MBs per container(Share images) |
@@ -213,7 +214,6 @@ docker run -d --name taskmanager-mysql-lab -e MYSQL_ROOT_PASSWORD=LabRoot_Change
 
 ### architecture. 
 K8s architecture is made of Control Plane and one or more worker nodes. The control plane makes cluster level decisions. Worker nodes run the pods. 
-<img width="802" height="482" alt="image" src="https://github.com/user-attachments/assets/62efda14-e6f2-48f0-8ec1-386ffc46cc7a" />
 
 - Control Plane: Its a group of K8s Components that manage the cluster. It recieves requests, store the cluster states and make scheduled decisions and runs the controllers. 
 
@@ -221,7 +221,84 @@ K8s architecture is made of Control Plane and one or more worker nodes. The cont
 
 - ETCD: Data Storage in the form of key-value data store used by K8s to store the important cluster information. It works like primary database that stores all info about your cluster. Every object that U create - Pods, deployments, services will be saved inside Etcd. Communication happens thru APIs.
 
-- Controllers: 
+- Controllers: Controllers are more like loops that watch a resource and works more to move the real system towards the desired state. The Controller manager runs several builtin controllers. If any PODs fail, nodes disappear or use settings has changed, Controllers will come into action and ensures that the resource works properly. It uses even handlers where it constantly watches the resources. 
+
+
+### Nodes, Kubelets and Container Runtimes. 
+- Worker Node:
+	- A Node is a machine, VM or an environment that runs the application pods. 
+	- Apps need computing resources. The Control plane makes the decisions, and worker nodes provides the CPU, Memory, Storage and networking required. 
+	- It internally runs a Kubelet and a Container runtime. The networking components allow Pods and services to communicate
+- Kubelets : Agents that run on each node ensures that the Pods assigned to that node is running properly. It provides the status information of each Pod and Control Plane will use this as reference to handle the issues. It connects to a Centralized cluster management to the machines running that applications. 
+- Container Runtime: This is the software used for running the applications in the node. This will help in download the required contents, images, creates the containers and manage their execution. 
+
+### Pods
+- The smallest deployment unit of K8s. It contains one ormore closely related containers that share the network identity and can storage volumes. Pods can schedule, monitor and manage as one unit. Containers that work closely could be placed together into one POD. It is usually creaeted using a Controller. Containers within the same POD can share POD resources like storage, networks and other resources. 
+Our API will run on 2 PODs for better availability and capacity. 
+- Usually one Main Application is contained in one POD and helper containers in it.
+
+### ReplicaSets and Deployments:
+- A Replicaset ensures that specified no of Matching pods are running. If an app needs multiple copies, creating each POD is time consuming, so we create replicas of the PODs based on the desired replica count. It helps in maintaining app capacity and availability. 
+- Deployment is a K8s Resource used to manage the stateless application pods. It provides updates, replica managements and rollout history of the PODs.  When apps change over time, Teams need to change the images, settings and replica counts which is done by the Deployement.  It also handles Rollbacks and Rollouts. 
+
+### Namespace
+- In K8s, a namespace is a conceptional grouping of k8s resources inside a cluster. Many teams and apps can share the same cluster and without grouping them it will be difficult to organize the resources and apply the rules for it. Namespaces can be used to define roles, access controls and apply permissions to the same cluster with different grouping. 
+- Namespaces are set at cluster level and Pods and nodes are cluster scoped. Kubectl will create a namespace called Taskmanager. 
+
+----------------------------------------------------------------------------
+# Jenkins
+- Jenkins is an automation server that runs sequence of tasks when source code changes or a pipeline is started manually.
+- Jenkins is a Java based web application that allows users to set the automation tools for CI/CD pipelines. 
+
+### Software requirments
+- Git and Github Account
+- Docker Desktop
+- Kubernetes
+- Java JDK 8.0 or later.
+
+### Installation of Jenkins
+1. Install the Java Environment. Java 21 is recommended for Current Jenkins LTS
+2. Install the supported JDK. 
+
+
+
+--------------------------------------------------------------------------------------
+# Cloud Computing 
+
+## What is Cloud Computing?
+- Cloud Computing is a way of obtaining computing Capbilities - servers, storages, databases, networks, Software platforms and analytics -> over the internet.
+- Instead of purchasing and maintaining every physical server, an Org obtains these resources from a Cloud Provider and manage them thru' Web Console. Alternatively U could use CLI and APIs for refering them using customized programs. 
+- Providers operate large data centers and will give the services to its customers. Customers need not know the physical location of those centers. Customers need not pay for the resources upfront and will pay to the provider on a use basis. 
+- Customers can scale them as demand changes and pay according to the provider's pricing model. 
+
+## Why Companies use Cloud Computing
+- Reducce initial infrastructure investment
+- Provision of resources in a fast manner. 
+- Scale with demand for the services
+- User management capabilities where an authorized user can get the services without any approvals. 
+- Improve the geographical reach and resilience. 
+
+## Traditional IT Infra vs. Cloud
+| Dimension | Traditional  | Cloud Model |
+|-----------| -------------| ------------|
+| Hardware | Upfront purchase and owns it | Provider owns the data center equipment|
+| Capacity | Planned and purchased in advance | Adjusted on demand. |
+| Maintenance | Orgs maintain facilities and hardware | Provides Maintenance, responsibility varies|
+| Deployment | Orgs will procure and install | Provisioned thru' Console, APIs and automation |
+| Control | Orgs have complete control | Logical control, provider defines the boundaries |
+| Cost | Upfront investment | Use based subscription and mixed pricing. |
+| Scalability | Need time to purchase hardware.| User with permissions can resize, autoscale and manage service capabilities |
+
+
+
+
+
+
+
+
+
+
+
 
 
 
