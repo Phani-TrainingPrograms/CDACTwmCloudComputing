@@ -290,6 +290,24 @@ Our API will run on 2 PODs for better availability and capacity.
 | Scalability | Need time to purchase hardware.| User with permissions can resize, autoscale and manage service capabilities |
 
 
+- NOTE: Neither model is automatically cheaper or costly. Its all scenario based and most of the time, a stable predicable work load makes sense with its own infrastructure, while variable workload needs cloud elasticity. Lot of things depend of use case basis. 
+
+## Essential Cloud charecteristics
+- On-demand self service.
+- Broad network access
+- Resource pooling
+- Rapid elasticity
+- Measused service. 
+
+## Cloud Deployment models
+| Model 	| Meaning	   | Typical usage|
+|-----------| -------------| -------------|
+| Public | Infra and services are provided by a cloud provider over shared provider facilties with customer isolation | Startups, web apps, analytics, dev environments|
+| Private | Cloud infra is dedicated to one organization, on primises or hosted | Highly controlled environments with sp governence |
+| Hybrid | Workloads or data are integrated across private and public cloud environments | Gradual migration, data locality, legacy integration |
+| Community | Infra is shared b/w organizations with common requirements | Gov, education , healthcare or research communities |
+
+
 
 
 
