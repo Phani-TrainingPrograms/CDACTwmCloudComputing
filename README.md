@@ -326,20 +326,18 @@ Our API will run on 2 PODs for better availability and capacity.
 ### AWS(Amazon Web Services)
 - Provides the computing, storage, Networking, databases, identity, Monitoring, App integrations, analytics and AI services. Users use AWS Console, web based UI and AWS CLI for interactions and AWS SDK for automation.
 
-| Term | Explanation |
-|------|-------------|
-| Region | A geographic area containing cloud infrastructure locations |
-| Availability Zone (AZ) | An isolated location or failure domain within a region; exact provider terminology and design vary |
-| Data centre | A physical facility containing computing, storage, power, and network equipment |
-| Virtual machine (VM) | A software-defined computer with allocated CPU, memory, storage, and network interfaces |
-| Instance | A provider's deployed compute resource, often a virtual machine |
-| Object storage | Storage for objects addressed through keys or URLs, commonly used for files, backups, and static assets |
-| Block storage | Disk-like storage attached to compute resources |
-| Managed service | A service where the provider operates more of the underlying infrastructure |
-| API | A defined interface through which software requests or manages a service |
-| SLA | A service-level agreement describing provider commitments and measurement conditions |
-| IAM | Identity and Access Management: identities, roles, permissions, and policies |
-| Tag | A key-value label used to organize, govern, and allocate costs to resources |
+| Capability | AWS service | Purpose |
+|---|---|---|
+| Virtual compute | Amazon Elastic Compute Cloud (EC2) | Run virtual servers |
+| Object storage | Amazon Simple Storage Service (S3) | Store files, static assets, backups, and data |
+| Managed relational database | Amazon Relational Database Service (RDS) | Operate supported relational database engines |
+| Serverless functions | AWS Lambda | Run event-driven code without managing servers |
+| Container orchestration | Amazon Elastic Container Service (ECS), Amazon Elastic Kubernetes Service (EKS) | Run and manage containers |
+| Virtual network | Amazon Virtual Private Cloud (VPC) | Define isolated network resources |
+| Load balancing | Elastic Load Balancing (ELB) | Distribute incoming traffic |
+| Identity and permissions | AWS Identity and Access Management (IAM) | Manage users, roles, and policies |
+| Monitoring | Amazon CloudWatch | Collect metrics, logs, and alarms |
+| Artificial intelligence and machine learning | Amazon Bedrock, Amazon SageMaker AI and other services | Build or consume AI/ML capabilities |
 ### Microsft Azure
 ### GcP (Google Cloud Platform)
 
