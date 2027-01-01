@@ -307,7 +307,7 @@ Our API will run on 2 PODs for better availability and capacity.
 
 ## Cloud Terminology
 | Term | Explanation |
-|---|---|
+| -----| ------------|
 | Region | A geographic area containing cloud infrastructure locations |
 | Availability Zone (AZ) | An isolated location or failure domain within a region; exact provider terminology and design vary |
 | Data centre | A physical facility containing computing, storage, power, and network equipment |
